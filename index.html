@@ -18087,21 +18087,24 @@ be a descendant of the grid when it is being dragged.
 }
 #tabla-notas-container table.notas-tabla {
     width: 706px;
+    height: auto !important;
     border-collapse: collapse;
     table-layout: fixed;
     font: 10px Arial, Helvetica, sans-serif;
     color: #111;
     background: #fff;
 }
+#tabla-notas-container table.notas-tabla tr,
 #tabla-notas-container table.notas-tabla th,
 #tabla-notas-container table.notas-tabla td {
+    height: auto !important;
     border: 1px solid #ddd;
-    padding: 1px 2px;
+    padding: 1px 2px !important;
     text-align: center;
-    vertical-align: middle;
+    vertical-align: middle !important;
     font: 10px Arial, Helvetica, sans-serif;
-    line-height: 13px;
-    white-space: normal;
+    line-height: 12px !important;
+    white-space: normal !important;
     overflow-wrap: break-word;
 }
 #tabla-notas-container table.notas-tabla thead td:nth-child(1) { width: 84px !important; }
@@ -43382,8 +43385,8 @@ var NOTAS = {
     ]
 };
 
-function fn(v){ return (v===null||v===undefined)?'\u00a0':parseFloat(v).toFixed(1); }
-function fp(v){ return (v===null||v===undefined)?'\u00a0':v+'%'; }
+function fn(v){ return (v===null||v===undefined)?'':parseFloat(v).toFixed(1); }
+function fp(v){ return (v===null||v===undefined)?'':v+'%'; }
 
 function getNotasForPeriodo(pid) {
     return NOTAS[pid] || [];
@@ -43403,13 +43406,13 @@ function buildNotasTable(pid) {
     var sw=0, sp=0;
     rows.forEach(function(n){
         h += '<tr>';
-        h += '<td>'+n.cod+'</td><td>'+n.nom+'</td><td>'+n.cr+'&nbsp;</td>';
-        h += '<td>'+fn(n.c1)+'&nbsp;</td><td>'+fp(n.c1p)+'&nbsp;</td>';
-        h += '<td>'+fn(n.c2)+'&nbsp;</td><td>'+fp(n.c2p)+'&nbsp;</td>';
-        h += '<td>'+fn(n.c3)+'&nbsp;</td><td>'+fp(n.c3p)+'&nbsp;</td>';
-        h += '<td>'+fn(n.ppa)+'&nbsp;</td><td>'+fn(n.npa)+'&nbsp;</td>';
-        h += '<td>'+(n.fp?n.fp+'%':'0%')+'&nbsp;</td>';
-        h += '<td>'+n.r+'&nbsp;</td><td>'+n.ft+'&nbsp;</td><td>'+n.fp2+'&nbsp;</td>';
+        h += '<td>'+n.cod+'</td><td>'+n.nom+'</td><td>'+n.cr+'</td>';
+        h += '<td>'+fn(n.c1)+'</td><td>'+fp(n.c1p)+'</td>';
+        h += '<td>'+fn(n.c2)+'</td><td>'+fp(n.c2p)+'</td>';
+        h += '<td>'+fn(n.c3)+'</td><td>'+fp(n.c3p)+'</td>';
+        h += '<td>'+fn(n.ppa)+'</td><td>'+fn(n.npa)+'</td>';
+        h += '<td>'+(n.fp?n.fp+'%':'0%')+'</td>';
+        h += '<td>'+n.r+'</td><td>'+n.ft+'</td><td>'+n.fp2+'</td>';
         h += '</tr>';
         if(n.ppa>0){sp+=n.ppa*n.cr; sw+=n.cr;}
     });
